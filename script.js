@@ -16,6 +16,21 @@
     });
   });
 
+  /* ---------- Hero GIF: play once, then freeze on last frame ---------- */
+  const heroGif = document.querySelector(".hero__gif");
+  if (heroGif) {
+    const endSrc = heroGif.getAttribute("data-end");
+    const DURATION = 3000; // один полный цикл, мс
+    if (endSrc) { const pre = new Image(); pre.src = endSrc; }
+    const freeze = () => { if (endSrc) heroGif.src = endSrc; };
+    if (reduceMotion) {
+      freeze();
+    } else {
+      if (heroGif.complete) setTimeout(freeze, DURATION);
+      else heroGif.addEventListener("load", () => setTimeout(freeze, DURATION), { once: true });
+    }
+  }
+
   /* ---------- Scroll reveal ---------- */
   const io = new IntersectionObserver(
     (entries) => {
