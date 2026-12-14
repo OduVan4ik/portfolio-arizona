@@ -33,15 +33,9 @@
   /* ---------- Custom cursor ---------- */
   const cursor = document.querySelector(".cursor");
   if (cursor && window.matchMedia("(hover:hover)").matches) {
-    let mx = window.innerWidth / 2, my = window.innerHeight / 2;
-    let cx = mx, cy = my;
-    window.addEventListener("mousemove", (e) => { mx = e.clientX; my = e.clientY; });
-    (function loop() {
-      cx += (mx - cx) * 0.18;
-      cy += (my - cy) * 0.18;
-      cursor.style.transform = `translate(${cx}px, ${cy}px) translate(-50%,-50%)`;
-      requestAnimationFrame(loop);
-    })();
+    window.addEventListener("mousemove", (e) => {
+      cursor.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%,-50%)`;
+    });
 
     const labels = { view: "смотреть", mail: "написать" };
     document.querySelectorAll("a, [data-cursor]").forEach((el) => {
