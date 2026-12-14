@@ -29,6 +29,8 @@ body {
   cursor: none;
 }
 
+a, button, input, textarea, select, [data-cursor] { cursor: none; }
+
 a { color: inherit; text-decoration: none; }
 ::selection { background: var(--accent); color: var(--bg); }
 
@@ -392,6 +394,7 @@ a { color: inherit; text-decoration: none; }
 /* ---------- Responsive ---------- */
 @media (max-width: 860px) {
   body { cursor: auto; }
+  a, button, input, textarea, select, [data-cursor] { cursor: pointer; }
   .cursor { display: none; }
   .nav__links { display: none; }
   .hero__meta { flex-direction: column; align-items: flex-start; gap: 28px; }
