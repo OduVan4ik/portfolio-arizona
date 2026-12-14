@@ -20,7 +20,7 @@
   const heroGif = document.querySelector(".hero__gif");
   if (heroGif) {
     const endSrc = heroGif.getAttribute("data-end");
-    const DURATION = 3000; // один полный цикл, мс
+    const DURATION = parseInt(heroGif.getAttribute("data-duration"), 10) || 3000; // один полный цикл, мс
     if (endSrc) { const pre = new Image(); pre.src = endSrc; }
     const freeze = () => { if (endSrc) heroGif.src = endSrc; };
     if (reduceMotion) {

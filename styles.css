@@ -170,8 +170,8 @@ a { color: inherit; text-decoration: none; }
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 14px;
-  box-shadow: 0 34px 90px -34px rgba(0, 0, 0, 0.75);
+  filter: drop-shadow(0 34px 60px rgba(0, 0, 0, 0.6))
+          drop-shadow(0 0 80px rgba(200, 137, 90, 0.16));
 }
 @keyframes floaty {
   0%, 100% { transform: translateY(0) rotate(0deg); }
