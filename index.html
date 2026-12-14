@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Arizona — Selected Works</title>
+  <meta name="description" content="Portfolio Arizona — минималистичное портфолио избранных работ." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Grain overlay -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Custom cursor -->
+  <div class="cursor" aria-hidden="true"><span class="cursor__dot"></span></div>
+
+  <!-- Fixed nav -->
+  <header class="nav">
+    <a href="#top" class="nav__logo">Arizona<span class="nav__dot">.</span></a>
+    <nav class="nav__links">
+      <a href="#work">Работы</a>
+      <a href="#about">О студии</a>
+      <a href="#contact">Контакт</a>
+    </nav>
+    <a href="#contact" class="nav__cta">Начать проект</a>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <canvas class="hero__canvas" id="heroCanvas"></canvas>
+      <div class="hero__inner">
+        <p class="hero__eyebrow reveal">Портфолио · 2020—2026</p>
+        <h1 class="hero__title">
+          <span class="line"><span class="line__inner" data-reveal>Дизайн,</span></span>
+          <span class="line"><span class="line__inner" data-reveal>который</span></span>
+          <span class="line line--accent"><span class="line__inner" data-reveal>остаётся.</span></span>
+        </h1>
+        <div class="hero__meta reveal">
+          <p class="hero__desc">Избранные работы в области цифрового продукта, брендинга и интерфейсов. Тишина формы, точность деталей.</p>
+          <a href="#work" class="scroll-hint">
+            <span>Смотреть работы</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 4v16M6 14l6 6 6-6"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="hero__scrollbar" aria-hidden="true"></div>
+    </section>
+
+    <!-- WORK -->
+    <section class="section" id="work">
+      <div class="section__head">
+        <span class="section__index reveal">01</span>
+        <h2 class="section__title reveal">Избранные<br/>работы</h2>
+      </div>
+
+      <div class="work-grid">
+        <a href="#" class="work-card reveal" data-cursor="view">
+          <div class="work-card__media"><div class="work-card__img work-card__img--1"></div></div>
+          <div class="work-card__info">
+            <h3>Méridien</h3>
+            <p>Брендинг · Цифровой продукт</p>
+            <span class="work-card__year">2025</span>
+          </div>
+        </a>
+
+        <a href="#" class="work-card work-card--tall reveal" data-cursor="view">
+          <div class="work-card__media"><div class="work-card__img work-card__img--2"></div></div>
+          <div class="work-card__info">
+            <h3>Atlas Studio</h3>
+            <p>Веб-платформа · UI/UX</p>
+            <span class="work-card__year">2025</span>
+          </div>
+        </a>
+
+        <a href="#" class="work-card reveal" data-cursor="view">
+          <div class="work-card__media"><div class="work-card__img work-card__img--3"></div></div>
+          <div class="work-card__info">
+            <h3>Solstice</h3>
+            <p>Айдентика · Упаковка</p>
+            <span class="work-card__year">2024</span>
+          </div>
+        </a>
+
+        <a href="#" class="work-card work-card--wide reveal" data-cursor="view">
+          <div class="work-card__media"><div class="work-card__img work-card__img--4"></div></div>
+          <div class="work-card__info">
+            <h3>Nocturne</h3>
+            <p>Мобильное приложение · Арт-дирекшн</p>
+            <span class="work-card__year">2024</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section section--about" id="about">
+      <div class="section__head">
+        <span class="section__index reveal">02</span>
+        <h2 class="section__title reveal">О студии</h2>
+      </div>
+      <div class="about">
+        <p class="about__lead reveal">Мы — небольшая независимая студия дизайна. Работаем с теми, кто ценит ясность, характер и внимание к мелочам.</p>
+        <div class="about__cols">
+          <div class="about__col reveal">
+            <h4>Подход</h4>
+            <p>Меньше, но лучше. Каждый проект начинаем с вопроса «зачем», а не «как». Форма следует за смыслом.</p>
+          </div>
+          <div class="about__col reveal">
+            <h4>Дисциплины</h4>
+            <p>Брендинг, цифровые продукты, интерфейсы, арт-дирекшн, упаковка.</p>
+          </div>
+          <div class="about__col reveal">
+            <h4>Клиенты</h4>
+            <p>Культурные институции, технологические стартапы, независимые бренды.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section section--contact" id="contact">
+      <div class="section__head">
+        <span class="section__index reveal">03</span>
+      </div>
+      <div class="contact">
+        <h2 class="contact__title reveal">Есть проект?<br/><span class="accent">Давайте поговорим.</span></h2>
+        <a href="mailto:hello@arizona.studio" class="contact__mail reveal" data-cursor="mail">
+          hello@arizona.studio
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© 2026 Portfolio Arizona</span>
+    <span>Сделано с тишиной</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

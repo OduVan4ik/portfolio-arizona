@@ -1,0 +1,125 @@
+/* ============================================
+   Portfolio Arizona — interactions
+   ============================================ */
+(function () {
+  "use strict";
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Hero title reveal ---------- */
+  window.addEventListener("load", () => {
+    const lines = document.querySelectorAll(".hero__title .line__inner");
+    lines.forEach((el, i) => {
+      el.style.transition = "transform 1.15s cubic-bezier(0.16,1,0.3,1)";
+      el.style.transitionDelay = (0.15 + i * 0.12) + "s";
+      requestAnimationFrame(() => { el.style.transform = "translateY(0)"; });
+    });
+  });
+
+  /* ---------- Scroll reveal ---------- */
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("is-in");
+          io.unobserve(e.target);
+        }
+      });
+    },
+    { threshold: 0.14, rootMargin: "0px 0px -8% 0px" }
+  );
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+  /* ---------- Custom cursor ---------- */
+  const cursor = document.querySelector(".cursor");
+  if (cursor && window.matchMedia("(hover:hover)").matches) {
+    let mx = window.innerWidth / 2, my = window.innerHeight / 2;
+    let cx = mx, cy = my;
+    window.addEventListener("mousemove", (e) => { mx = e.clientX; my = e.clientY; });
+    (function loop() {
+      cx += (mx - cx) * 0.18;
+      cy += (my - cy) * 0.18;
+      cursor.style.transform = `translate(${cx}px, ${cy}px) translate(-50%,-50%)`;
+      requestAnimationFrame(loop);
+    })();
+
+    const labels = { view: "смотреть", mail: "написать" };
+    document.querySelectorAll("a, [data-cursor]").forEach((el) => {
+      el.addEventListener("mouseenter", () => {
+        cursor.classList.add("is-hover");
+        const l = el.getAttribute("data-cursor");
+        if (l) cursor.setAttribute("data-label", labels[l] || l);
+        else cursor.removeAttribute("data-label");
+      });
+      el.addEventListener("mouseleave", () => {
+        cursor.classList.remove("is-hover");
+        cursor.removeAttribute("data-label");
+      });
+    });
+  }
+
+  /* ---------- Hero canvas: flowing desert gradient ---------- */
+  const canvas = document.getElementById("heroCanvas");
+  if (canvas && !reduceMotion) {
+    const ctx = canvas.getContext("2d");
+    let w, h, dpr;
+    let mouse = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5 };
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = canvas.clientWidth;
+      h = canvas.clientHeight;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    window.addEventListener("resize", resize);
+    window.addEventListener("mousemove", (e) => {
+      mouse.tx = e.clientX / window.innerWidth;
+      mouse.ty = e.clientY / window.innerHeight;
+    });
+
+    // soft blobs
+    const blobs = [
+      { r: 0.55, c: [200, 137, 90], s: 0.6, ox: 0.35, oy: 0.45 },
+      { r: 0.42, c: [127, 157, 143], s: 0.9, ox: 0.75, oy: 0.3 },
+      { r: 0.5, c: [157, 127, 143], s: 0.45, ox: 0.6, oy: 0.75 },
+    ];
+
+    let t = 0;
+    function draw() {
+      t += 0.0032;
+      mouse.x += (mouse.tx - mouse.x) * 0.05;
+      mouse.y += (mouse.ty - mouse.y) * 0.05;
+
+      ctx.clearRect(0, 0, w, h);
+      // base vignette
+      const g0 = ctx.createRadialGradient(w * 0.5, h * 0.4, 0, w * 0.5, h * 0.5, Math.max(w, h) * 0.8);
+      g0.addColorStop(0, "#141210");
+      g0.addColorStop(1, "#0c0b0a");
+      ctx.fillStyle = g0;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.globalCompositeOperation = "lighter";
+      blobs.forEach((b, i) => {
+        const drift = Math.sin(t * b.s + i * 2.1) * 0.08;
+        const px = (b.ox + drift + (mouse.x - 0.5) * 0.12) * w;
+        const py = (b.oy + Math.cos(t * b.s + i) * 0.08 + (mouse.y - 0.5) * 0.12) * h;
+        const rad = Math.min(w, h) * b.r * (1 + Math.sin(t * b.s + i) * 0.05);
+        const g = ctx.createRadialGradient(px, py, 0, px, py, rad);
+        g.addColorStop(0, `rgba(${b.c[0]},${b.c[1]},${b.c[2]},0.20)`);
+        g.addColorStop(0.5, `rgba(${b.c[0]},${b.c[1]},${b.c[2]},0.07)`);
+        g.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(px, py, rad, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.globalCompositeOperation = "source-over";
+
+      requestAnimationFrame(draw);
+    }
+    draw();
+  }
+})();
