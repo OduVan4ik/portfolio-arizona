@@ -16,18 +16,28 @@
     });
   });
 
-  /* ---------- Hero GIF: play once, then freeze on last frame ---------- */
+  /* ---------- Hero object: zoom 20%→100% + play once, after title reveal ---------- */
   const heroGif = document.querySelector(".hero__gif");
   if (heroGif) {
+    const figure = heroGif.closest(".hero__visual");
+    const playSrc = heroGif.getAttribute("data-src") || heroGif.getAttribute("src");
     const endSrc = heroGif.getAttribute("data-end");
-    const DURATION = parseInt(heroGif.getAttribute("data-duration"), 10) || 3000; // один полный цикл, мс
-    if (endSrc) { const pre = new Image(); pre.src = endSrc; }
-    const freeze = () => { if (endSrc) heroGif.src = endSrc; };
+    const DURATION = parseInt(heroGif.getAttribute("data-duration"), 10) || 3000;
+    const START_DELAY = 1550; // заголовок дорисовывается ~1.54с после load
+    if (playSrc) { const a = new Image(); a.src = playSrc; }
+    if (endSrc) { const b = new Image(); b.src = endSrc; }
+
+    const reveal = () => {
+      if (figure) figure.classList.add("is-zoomed");
+      if (playSrc) heroGif.src = playSrc;
+      if (endSrc) setTimeout(() => { heroGif.src = endSrc; }, DURATION);
+    };
+
     if (reduceMotion) {
-      freeze();
+      if (figure) figure.classList.add("is-zoomed");
+      if (endSrc) heroGif.src = endSrc;
     } else {
-      if (heroGif.complete) setTimeout(freeze, DURATION);
-      else heroGif.addEventListener("load", () => setTimeout(freeze, DURATION), { once: true });
+      window.addEventListener("load", () => setTimeout(reveal, START_DELAY), { once: true });
     }
   }
 
