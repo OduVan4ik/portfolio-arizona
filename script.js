@@ -24,20 +24,40 @@
     const endSrc = heroGif.getAttribute("data-end");
     const DURATION = parseInt(heroGif.getAttribute("data-duration"), 10) || 3000;
     const START_DELAY = 1550; // заголовок дорисовывается ~1.54с после load
-    if (playSrc) { const a = new Image(); a.src = playSrc; }
-    if (endSrc) { const b = new Image(); b.src = endSrc; }
+
+    // Предзагрузка + декод: гарантируем, что WebP и стоп-кадр готовы ДО старта
+    // таймера. Иначе на медленной сети (Shift+F5) таймер стопа срабатывает,
+    // пока анимация ещё на «глиняных» кадрах — и стоп фиксируется на глине.
+    const preload = (src) => new Promise((resolve) => {
+      if (!src) return resolve();
+      const im = new Image();
+      im.decoding = "async";
+      const done = () => resolve(im);
+      im.onload = () => { (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(done); };
+      im.onerror = done;
+      im.src = src;
+    });
 
     const reveal = () => {
-      if (figure) figure.classList.add("is-zoomed");
-      if (playSrc) heroGif.src = playSrc;
-      if (endSrc) setTimeout(() => { heroGif.src = endSrc; }, DURATION);
+      if (figure) figure.classList.add("is-zoomed"); // зум на статичной глине
+      if (playSrc) heroGif.src = playSrc;            // старт с комка глины
+      if (endSrc) setTimeout(() => { heroGif.src = endSrc; }, DURATION); // стоп на открытых глазах
     };
 
     if (reduceMotion) {
       if (figure) figure.classList.add("is-zoomed");
       if (endSrc) heroGif.src = endSrc;
     } else {
-      window.addEventListener("load", () => setTimeout(reveal, START_DELAY), { once: true });
+      window.addEventListener("load", () => {
+        setTimeout(() => {
+          if (figure) figure.classList.add("is-zoomed"); // зум сразу, на лёгкой глине
+          // таймер морфа запускаем только когда WebP и стоп-кадр декодированы
+          Promise.all([preload(playSrc), preload(endSrc)]).then(() => {
+            if (playSrc) heroGif.src = playSrc;
+            if (endSrc) setTimeout(() => { heroGif.src = endSrc; }, DURATION);
+          });
+        }, START_DELAY);
+      }, { once: true });
     }
   }
 
